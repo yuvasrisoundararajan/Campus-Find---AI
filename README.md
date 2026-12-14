@@ -41,3 +41,43 @@ The SQLite database is created automatically. The app starts with three clearly 
 
 ## Privacy and deployment warning
 This is a classroom prototype, not a production service. Before real deployment, add authentication, moderation, rate limiting, secure file validation/scanning, data-retention rules, HTTPS, CSRF protection, administrator access controls, audit logs and an approved campus handover process. Do not upload real student ID cards, personal phone numbers, faces or sensitive ownership details. Do not expose private claim notes publicly.
+
+## Running with Docker
+
+### Requirements
+- Docker
+- Docker Compose
+
+### Start the application
+
+Run this command in the project directory:
+
+```bash
+docker compose up --build
+```
+
+Open your browser and visit:
+
+http://localhost:8080
+
+### Stop the application
+
+```bash
+docker compose down
+```
+
+## Technologies Used
+
+- Python
+- Flask
+- SQLite
+- HTML
+- CSS
+- Docker
+- Docker Compose
+
+## Environment Variables
+
+- PORT: Application port (default: 5000)
+
+No API key is currently required by this Docker configuration.
