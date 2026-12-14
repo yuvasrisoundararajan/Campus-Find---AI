@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Report item · CampusFind AI</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav><a class="brand" href="/">CampusFind <span>AI</span></a><div><a href="/reports">Browse reports</a><a class="navbtn" href="/report">+ Report item</a></div></nav><main class="narrow">
+<a class="textlink" href="/">← Back to dashboard</a><p class="eyebrow">ADD A REPORT</p><h1>Tell us about the item.</h1><p class="lead">Share enough public details to help identify a possible match. Keep private ownership clues to yourself.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="flash {{category}}">{{message}}</div>{% endfor %}{% endif %}{% endwith %}
+<form method="post" enctype="multipart/form-data" class="form-card">
+<label>Report type<select name="report_type" required><option value="lost">I lost an item</option><option value="found">I found an item</option></select></label>
+<label>Item name<input name="item_name" placeholder="e.g. Black water bottle" required></label>
+<label>Category<select name="category" required><option value="">Choose category</option><option>Electronics</option><option>Books & stationery</option><option>Bottle</option><option>Clothing</option><option>Accessories</option><option>Keys</option><option>Other</option></select></label>
+<label>Description<textarea name="description" rows="3" placeholder="Describe visible features, without revealing private proof of ownership." required></textarea></label>
+<div class="two"><label>Campus location<input name="location" placeholder="e.g. Central library" required></label><label>Date lost/found<input type="date" name="event_date" max="2099-12-31" value="{{today}}" required></label></div>
+<label>Item photo (optional)<input type="file" name="photo" accept=".png,.jpg,.jpeg,.webp"></label>
+<p class="small muted">Images are stored locally in this demo. Avoid uploading faces, ID cards or sensitive information.</p>
+<button class="button" type="submit">Submit report & find matches</button></form></main><footer>CampusFind AI · Educational prototype</footer></body></html>
